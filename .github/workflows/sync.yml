@@ -102,6 +102,13 @@ jobs:
             echo "${DIFF}"
           } > /tmp/commit-message.txt
 
+          # 同一 <版本>-<sha7> 已经发过 tag 就停下：说明内容哈希变了但版本标识没变，
+          # 直接打 tag 会失败或覆盖已有版本，必须人工确认上游版本号是否该升。
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "错误：tag ${TAG} 已存在，拒绝覆盖；请核对上游 plugin.json 版本号与 upstreamCommit。" >&2
+            exit 1
+          fi
+
           git add -A
           git commit -F /tmp/commit-message.txt
           git tag -a "$TAG" -m "pstack v${VERSION} (${SHORT})"

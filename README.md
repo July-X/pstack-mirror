@@ -1,6 +1,6 @@
 # pstack 镜像仓
 
-本仓库是 [poteto 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 的**只读镜像**，供 dsh-xlink 技能商店按完整 URL 安装与更新。内容由 `.github/scripts/sync.mjs` 每天从上游 `pstack/` 子树同步；上游内容层不要直接改，改动会在下次同步被覆盖。适配层 `skills/pstack-dsh/` 由人工维护，同步脚本不会改动它。
+本仓库是 [poteto 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 的**只读镜像**，供 dsh-xlink 技能商店按完整 URL 安装与更新。内容由 `.github/scripts/sync.mjs` 每天从上游 `pstack/` 子树同步；上游内容层不要直接改，检测到上游变更时同步脚本会整树覆盖。适配层 `skills/pstack-dsh/` 由人工维护，同步脚本不会改动它。
 
 - 上游版本（`plugin.json` 的 version）：`0.15.51`
 - 上游提交（最近一次改动 `pstack/` 的提交）：`aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`

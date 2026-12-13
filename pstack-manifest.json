@@ -3,368 +3,368 @@
     {
       "name": "architect",
       "path": "skills/architect",
-      "sha256": "53cddf737e4c71e0b102628b683739de1ffd863f05a2918b3961e7811d796e96",
-      "bytes": 733
+      "sha256": "03a99fd5880e986f1d8ae4b2ba87c18a4f4365bfe3b54f61eae69a765ce1359c",
+      "bytes": 722
     },
     {
       "name": "arena",
       "path": "skills/arena",
-      "sha256": "a3bb2befaf7fffc7722aa78ef9e9d40367936ffe12f1d37aa04cccad338dff1f",
-      "bytes": 4649
+      "sha256": "1fa83b73e14c824e47b4d0f778d34b080d31702260e926b6fa9eb44f136a7d50",
+      "bytes": 4601
     },
     {
       "name": "automate-me",
       "path": "skills/automate-me",
-      "sha256": "7dff5b4622518c1fab8d6e8ea9cf09a7a2a489ca95d8065b432a34591f83b9f0",
-      "bytes": 7374
+      "sha256": "bfe1d6e74f16aa99da2a6cdadd17883b17635deea8b81e0611e11d4551fadc91",
+      "bytes": 7270
     },
     {
       "name": "benchmark-checklist",
       "path": "skills/benchmark-checklist",
-      "sha256": "bdab04b634c33843a21d48d993ea2fdf1670c54957ed0918f74af84bac361f26",
-      "bytes": 5006
+      "sha256": "3aebce401509c6c2d3192e4b74088cebe95ff80e7d67ab4ecb3b4b644cb0264d",
+      "bytes": 4967
     },
     {
       "name": "blast-radius",
       "path": "skills/blast-radius",
-      "sha256": "9d44be1a85bafddc429f92c11642fc4203fcfe8ba12eb3425d1a18db1a9fe9c8",
-      "bytes": 3869
+      "sha256": "317baa100234b05603894a210ceed52e31b68c04fcf4dbcd39b6bce7ffe6f0ff",
+      "bytes": 3819
     },
     {
       "name": "bro",
       "path": "skills/bro",
-      "sha256": "6b4f088a7e2e6df29869bf2c284ce1b22e343b06803f4758a7fbb8c1fd14d85d",
-      "bytes": 274
+      "sha256": "a333dd2281770dcc9fb2317b066bd0dbefd780aa9abfd6b19f7d31db3ad3f007",
+      "bytes": 267
     },
     {
       "name": "correct",
       "path": "skills/correct",
-      "sha256": "dcad7dbeaf66a697ad1f5af1ae50480755dd4d2f3a6c7495dc3f532c1a5c41d6",
-      "bytes": 2510
+      "sha256": "e86f41b862349cc7019815c374a21074e3e2087618cf0fe8f2f869059f4d9937",
+      "bytes": 2478
     },
     {
       "name": "create-formal-verification-skill",
       "path": "skills/create-formal-verification-skill",
-      "sha256": "655dbf0d7bcdfcf369d25233116e6cc129b06aa26418bcc52f4fabdd786c3e0f",
-      "bytes": 5669
+      "sha256": "ac374f21de2ea831366fccdc114a9d55afa88fa86c6980f069d54a381d2aaacf",
+      "bytes": 5626
     },
     {
       "name": "create-verification-skill",
       "path": "skills/create-verification-skill",
-      "sha256": "63645471a0ff9cac2a5be827e69973b5b7ae4062f9dbd64c00f156f2d8dd6159",
-      "bytes": 15713
+      "sha256": "aadc49fa27456f05ac7c95564e42bbfea930548ccc988c1c266f30ed689fa564",
+      "bytes": 15538
     },
     {
       "name": "figure-it-out",
       "path": "skills/figure-it-out",
-      "sha256": "acf844d40d3c85d4cb2904af1527fe79d2f1e6a91873b754bbe75648315606c7",
-      "bytes": 4136
+      "sha256": "10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22",
+      "bytes": 4084
     },
     {
       "name": "how",
       "path": "skills/how",
-      "sha256": "5cfc037cb89d3a6b73c9f82244672d062bbb9841e612c02b2e599ef4fe4ea1c5",
-      "bytes": 1228
+      "sha256": "5ab8dd6f06ec389816cba3d07fe97e65f25f3911c4e97cb7433efc7940adcf7d",
+      "bytes": 1207
     },
     {
       "name": "in-your-own-words",
       "path": "skills/in-your-own-words",
-      "sha256": "749837292aa8cafcd7bc825fbc64e9fc6d72f9d3340c96c8083d34c4eb9e9c82",
-      "bytes": 322
+      "sha256": "49d983cb552ece1cc4b6a8e16f48dc90611f3c1a2d834507ec48fa80f30fa044",
+      "bytes": 315
     },
     {
       "name": "interrogate",
       "path": "skills/interrogate",
-      "sha256": "97392b8800ab7eceee245de59a7badb766f9d619373d8b7db9d90cef74ec7583",
-      "bytes": 2345
+      "sha256": "d28a1a8c57d7fe11f1adeafee59641c344730a3f1cb50eef548e27ead9ae8791",
+      "bytes": 2314
     },
     {
       "name": "ketchup",
       "path": "skills/ketchup",
-      "sha256": "6d916e6a29033bd420ae5d650060afb640979671b178d361c4c0b95f4d4578eb",
-      "bytes": 6469
+      "sha256": "db3c52396100cae768660706cdcf1cf0d4a92f2aa5db582834fcab3e068ad5c9",
+      "bytes": 6426
     },
     {
       "name": "ketchup-video",
       "path": "skills/ketchup-video",
-      "sha256": "35ee8fe4b14bdb477120caf83d0146946752944cfedc5b0d346c9205a7b2675b",
-      "bytes": 3916
+      "sha256": "c7a76236bfa1f7cd1b8d87e5c2bb8e08f8ba02e1c2aa4900c4e8cbc57a962bf4",
+      "bytes": 3887
     },
     {
       "name": "maintain-formal-verification-skill",
       "path": "skills/maintain-formal-verification-skill",
-      "sha256": "a58e25ec761b1a9108b056ea86400cec3a2d8e3b2e755eadf483065384884c4c",
-      "bytes": 7070
+      "sha256": "935e55c6161e3b7988e3e49ecf4f17248e124f595cc7d626b398577317a6a8ed",
+      "bytes": 7012
     },
     {
       "name": "maintain-verification-skill",
       "path": "skills/maintain-verification-skill",
-      "sha256": "bb8d4f88cf83c11662429b4690424047348b6c42db90dc6ccaf2d216e8603c90",
-      "bytes": 4961
+      "sha256": "0d58a5b503197681a39404d0cbac0ae3b9969123e32028e7e5cb43298f94e5f5",
+      "bytes": 4922
     },
     {
       "name": "make-bot-ui",
       "path": "skills/make-bot-ui",
-      "sha256": "795e1543fd0b978b4e5dbe06a8c86178b67ce592be722d00117d9e8c2c1e871d",
-      "bytes": 4764
+      "sha256": "32020fd5b3f968d997aa3c4f7b979ae7bc41ba01958ccb93c9a386cf45c7499c",
+      "bytes": 4649
     },
     {
       "name": "no-comments",
       "path": "skills/no-comments",
-      "sha256": "533714c824bbef98fb35e65ca04ce8acedec22baa4abca133fab066598ceac7e",
-      "bytes": 2692
+      "sha256": "9fb937ec6710ea4a3caab28af5ce14ab09ae6d74e803a89597e1770ea8fee737",
+      "bytes": 2668
     },
     {
       "name": "no-prose",
       "path": "skills/no-prose",
-      "sha256": "293ce5fd01071b149c51a04dbbe9a1da0eefec2e7de96550b47a5b5c371207d6",
-      "bytes": 4378
+      "sha256": "9e83f63034ba22010e39e8f4435b988c4dac04d104305ce8804f032e44884606",
+      "bytes": 4332
     },
     {
       "name": "poteto-help",
       "path": "skills/poteto-help",
-      "sha256": "553fc5d05cb2e9885a5094a8502be4c0a44ed8c3e4b176872b905d1478269af6",
-      "bytes": 23255
+      "sha256": "b1dbd517fc657d4cbf5cd6434bb9acd76b9cc4bf7a27e4f6758a4dac84e6b0a4",
+      "bytes": 22986
     },
     {
       "name": "poteto-mode",
       "path": "skills/poteto-mode",
-      "sha256": "8fabe0f4f2730bde5cf618bb4d14c68e2c0ab176989cdd08e2531d88019c25f2",
-      "bytes": 213904
+      "sha256": "d6d0ed8ee62fadd393d30dddd115ed06ba3138d11510b59302713116939ae8e2",
+      "bytes": 209223
     },
     {
       "name": "principle-attack-the-premise",
       "path": "skills/principle-attack-the-premise",
-      "sha256": "e51fadfb15397fc191dc3ea381bc702c6cbde03b69fe70be6e89a35fea3715cf",
-      "bytes": 973
+      "sha256": "e68f0e9d444a50ac624fdbf172a71aaeafa51d9f5090baff73718b92007fd9e2",
+      "bytes": 958
     },
     {
       "name": "principle-boundary-discipline",
       "path": "skills/principle-boundary-discipline",
-      "sha256": "86301ec565c9f76bc688577b2d447b63988909a9a7dfb3463a719d44d54d647a",
-      "bytes": 922
+      "sha256": "0c2421f392c89e520d268b41ee06d8e2d939f031a2ca471fac9d355d9f8b4507",
+      "bytes": 911
     },
     {
       "name": "principle-build-the-lever",
       "path": "skills/principle-build-the-lever",
-      "sha256": "4df5418ce714688a2a2e0053ce7972aa96aef01ddceff819c8cceca9bba04d3e",
-      "bytes": 1141
+      "sha256": "83df31d707172f327a87888bd429c04f998ae26da34071fa6171c7c22ab42237",
+      "bytes": 1127
     },
     {
       "name": "principle-encode-lessons-in-structure",
       "path": "skills/principle-encode-lessons-in-structure",
-      "sha256": "1760a015bbdbc668c4264b16767cca2f6e362f37d44961311086ee06f888e601",
-      "bytes": 569
+      "sha256": "39456efdd2bfc042495115c4b226eb11da09bdb5ca6ffc5edd40d527ad8e53ce",
+      "bytes": 558
     },
     {
       "name": "principle-exhaust-the-design-space",
       "path": "skills/principle-exhaust-the-design-space",
-      "sha256": "91c01957301b692023af16084b26ced2b8d52f7f59cb2cb64d41c43c0bf1220b",
-      "bytes": 404
+      "sha256": "eeb910839e9847405f32a6c751d20370934c681a895958c105d079873bd35013",
+      "bytes": 395
     },
     {
       "name": "principle-experience-first",
       "path": "skills/principle-experience-first",
-      "sha256": "73a8f43c2285cc74f192229e1126575eb96e7e26c52b1abffbb4613bb2dab852",
-      "bytes": 1203
+      "sha256": "3755ab3288a053dd3bf42f4851a605f8ab4a734ca37ac8345148bdff67fba511",
+      "bytes": 1184
     },
     {
       "name": "principle-explain-the-number",
       "path": "skills/principle-explain-the-number",
-      "sha256": "3abb86e656b5a34e5315be87ea94d57f7ab6f791c39adf95a11152fe96bbf2fe",
-      "bytes": 1214
+      "sha256": "7537e3d60b37d202e1977db3df2eb996e55fda401b85398074cb43a8609a1585",
+      "bytes": 1200
     },
     {
       "name": "principle-fix-root-causes",
       "path": "skills/principle-fix-root-causes",
-      "sha256": "882738f0bca8df9ac2625519df0211c496d1649c8e9730e2f634622d10d6953b",
-      "bytes": 1074
+      "sha256": "c808b77e9e4f266c5ad89057b1f5c6701d220d60f3e3ae9d404cab7463eeadb1",
+      "bytes": 1060
     },
     {
       "name": "principle-foundational-thinking",
       "path": "skills/principle-foundational-thinking",
-      "sha256": "8de1899b69dc81d692cfe8f9172c69f459fefdce9fe347b3a176c37900d3a540",
-      "bytes": 820
+      "sha256": "4c073ccef73fef6e978cfaf681dfceb4712c39804d81041313ad35a5af8494a1",
+      "bytes": 807
     },
     {
       "name": "principle-guard-the-context-window",
       "path": "skills/principle-guard-the-context-window",
-      "sha256": "b917aeaa2449747909feac496dcf9d782872e12e8fb51499d9a436a4c656b5f0",
-      "bytes": 531
+      "sha256": "6d3f22c0677acf3a5dd6b0dd7b9d61a0fbf5e52e21e75e1970f7990fd86c9afa",
+      "bytes": 519
     },
     {
       "name": "principle-laziness-protocol",
       "path": "skills/principle-laziness-protocol",
-      "sha256": "ea3597707afc6294aab163cffc98f3464289bb0bd7e821018197989534f77750",
-      "bytes": 562
+      "sha256": "9c35100a4c9a1c36b9b9d69c4abcbef2bbb783132799b8fc1e5831c7b0bc7313",
+      "bytes": 552
     },
     {
       "name": "principle-make-operations-idempotent",
       "path": "skills/principle-make-operations-idempotent",
-      "sha256": "dc05d4ba7c54d0aab11be06bfa716d0e931ffef6983e6735004688f2cdb0064d",
-      "bytes": 1067
+      "sha256": "71c6e8948c823d41860e845a844bd7a94ea697717f36023e15f76c55b9b4144f",
+      "bytes": 1052
     },
     {
       "name": "principle-migrate-callers-then-delete-legacy-apis",
       "path": "skills/principle-migrate-callers-then-delete-legacy-apis",
-      "sha256": "10f36814239e04bef29714e58e660f3f8e843664481744951672e94ac43f28ea",
-      "bytes": 651
+      "sha256": "b38b42c5a972a39c64795afb8eea1be5f7715f023f93cdf444b5f88af8f7f2fe",
+      "bytes": 637
     },
     {
       "name": "principle-minimize-reader-load",
       "path": "skills/principle-minimize-reader-load",
-      "sha256": "b71905b64eb51b9e7e0a1fab3aecd3ceeb0381b0bdc07f65deb095ad079f9600",
-      "bytes": 1019
+      "sha256": "c9100100a3817a4c087dc1e597fb2be69487aa715ee65fe95e042b830ea5a864",
+      "bytes": 1004
     },
     {
       "name": "principle-model-the-domain",
       "path": "skills/principle-model-the-domain",
-      "sha256": "4695d332cb6685b05bcc4c4ed65f81e260580356bf02857c71e1a076181d6c9f",
-      "bytes": 1050
+      "sha256": "f40d8a21b7418a35a3c9d8ecb72989d72334f1f9f64b1fd40e5c4c3e9794549c",
+      "bytes": 1035
     },
     {
       "name": "principle-never-block-on-the-human",
       "path": "skills/principle-never-block-on-the-human",
-      "sha256": "ec47114f703bf17e89064dddc06f7583c6792dd6f3ee26fcd3323c79cd984145",
-      "bytes": 925
+      "sha256": "7c81b7559df6cbe1594a6bac2433e063105b1ffa58676fae7c912a41a35852e1",
+      "bytes": 910
     },
     {
       "name": "principle-outcome-oriented-execution",
       "path": "skills/principle-outcome-oriented-execution",
-      "sha256": "20d434081679add89c220b785c96b33f65955344112fa9870ee1eefaa5795957",
-      "bytes": 1099
+      "sha256": "234c15fa31f1184c078936e45b3097f5b917882eb877201de62003638626c571",
+      "bytes": 1078
     },
     {
       "name": "principle-prove-it-works",
       "path": "skills/principle-prove-it-works",
-      "sha256": "3378ac9a98d978889bd4232c4e61a5b39228b0604621f3eccdafce59c2316c2e",
-      "bytes": 779
+      "sha256": "34453832d192e14596729bae7e0deb936bb4e5cc01e79bbb475d1e366d92b4a8",
+      "bytes": 768
     },
     {
       "name": "principle-redesign-from-first-principles",
       "path": "skills/principle-redesign-from-first-principles",
-      "sha256": "ab946fd61763f9360e99cf46c4f8e6bee9081b6b4fca1b04737ca0dccfb772c7",
-      "bytes": 774
+      "sha256": "94567cfdc4cf35c3fb0eca0cbf4eb998eb6236b041d266a336768e79a757d2cd",
+      "bytes": 758
     },
     {
       "name": "principle-separate-before-serializing-shared-state",
       "path": "skills/principle-separate-before-serializing-shared-state",
-      "sha256": "4a197d17a008299d5f1d5755fcfe22c45955605ba9f82c70ad1c26b91e6e9e2b",
-      "bytes": 958
+      "sha256": "b9d87a5b5ca746744e0a44c9f0941ca0382080b1eb219904218cf26e6974d24f",
+      "bytes": 947
     },
     {
       "name": "principle-sequence-verifiable-units",
       "path": "skills/principle-sequence-verifiable-units",
-      "sha256": "0d26150faf7a63e9a270447a169a36723e0f5404465471b292112dc6aa3cad69",
-      "bytes": 896
+      "sha256": "8acf9a511afe63277a5bec0c218b5c54b10c36ea6fb45f1fd6be7e4cf24e620d",
+      "bytes": 883
     },
     {
       "name": "principle-subtract-before-you-add",
       "path": "skills/principle-subtract-before-you-add",
-      "sha256": "9dc40af2b2eaa6ede03e086e9d1eb9dcc67e839649c7a1bfbd13e17e0406b5f5",
-      "bytes": 927
+      "sha256": "420ad76d27b8f376125bbc7827d69524ca79b6f98c709d40fed952590efddad8",
+      "bytes": 909
     },
     {
       "name": "principle-test-behavior-not-implementation",
       "path": "skills/principle-test-behavior-not-implementation",
-      "sha256": "abd8d72803346d8b3c0eccfef26525b0d9df41b91a817be5e2a8011323d7748d",
-      "bytes": 1424
+      "sha256": "3781f4d3f383c62a3eb02c655120acd6824d312cc45a748261f8fb67b2c887c9",
+      "bytes": 1408
     },
     {
       "name": "principle-type-system-discipline",
       "path": "skills/principle-type-system-discipline",
-      "sha256": "ae1e5291053846ede8385c19e75a62af5cda05bf3c82596cdecc9486c998da3d",
-      "bytes": 1051
+      "sha256": "2f2315a78a7fb735b871c56d1413f8a9c410c5938b01a45e19d824231a39330a",
+      "bytes": 1036
     },
     {
       "name": "pstack-dsh",
       "path": "skills/pstack-dsh",
-      "sha256": "b6ff272e9b9b3351bb287fb0945ac6eb204dd9a53c87c138ec384ab0aa72aa69",
-      "bytes": 12377
+      "sha256": "f211c5aaa5d097682675e98091fc9a35be2881f1316b28cad0540dd694bfaf8a",
+      "bytes": 13493
     },
     {
       "name": "recall",
       "path": "skills/recall",
-      "sha256": "da17ad131a25ff6283bb29b8f5ce7107db32249486747086b0ba0e869d4c580a",
-      "bytes": 5211
+      "sha256": "c5124db4632664025a16888541b41a042ab65a2ea2e55c91dbf72d01dd4eb67c",
+      "bytes": 5176
     },
     {
       "name": "reflect",
       "path": "skills/reflect",
-      "sha256": "b24903dcc623c5a73712a2b1550ce60dd159e94bdac66e08413d54a704e0937a",
-      "bytes": 1413
+      "sha256": "f9cf3e7819b2e2f79ea64427a43f3d7b2c44aa7ea7fbef0eea7d029d8d40b535",
+      "bytes": 1396
     },
     {
       "name": "reframe",
       "path": "skills/reframe",
-      "sha256": "513ad03ece677eecd268f1ad25c02bc149e52eb9b41b9a4c3251c1d59acf063e",
-      "bytes": 1346
+      "sha256": "460b720f769435b811749f582d0ca064ebcd2cbe3600c45425eb9f32058e26b0",
+      "bytes": 1330
     },
     {
       "name": "setup-pstack",
       "path": "skills/setup-pstack",
-      "sha256": "cca3e30974139e1fa1372ba79020ba8fa2a16c451accbce38200c5823515b661",
-      "bytes": 8831
+      "sha256": "7b58bcb8dbb682ad9b69b3f79a9b346bae1fe1fd2d876a6afac629139046c9a6",
+      "bytes": 8751
     },
     {
       "name": "sharpen",
       "path": "skills/sharpen",
-      "sha256": "e0a74ff43924b61309ccdd775c8bc3920413826b81ee429509e50eb5f7a180ee",
-      "bytes": 832
+      "sha256": "c1096f393a6ba908773521e8aeec0b3a38cc7abac4f6bb8a0c3641d725a1f270",
+      "bytes": 816
     },
     {
       "name": "show-me-your-work",
       "path": "skills/show-me-your-work",
-      "sha256": "1ddf710cff5e8363dd79bc644b22ddbc2e6f66cf6bb5e642dc8ec94505d93aca",
-      "bytes": 8062
+      "sha256": "45f90d862d1b9d057fb0a54cd4cbc7b5f839653197b96ed35f9e3e177c34b7e9",
+      "bytes": 7937
     },
     {
       "name": "statechart",
       "path": "skills/statechart",
-      "sha256": "9e19f0d504a87ee2a7d1ff5de8e3e3e6ab361150aa69cb2c16afdf7ecee6b74f",
-      "bytes": 644200
+      "sha256": "dc8c85db1f4cc9dac409c5f6b46218f10407bbe791e86e16396db91027c787cc",
+      "bytes": 625669
     },
     {
       "name": "swarm",
       "path": "skills/swarm",
-      "sha256": "e01fb12763b1eb5aa1352358b1187cbd14f5827351bb7a2598e563af5e4ef60e",
-      "bytes": 2759
+      "sha256": "e58a19cfd8f9c4ec992ca210924b007a99435af9235b285af71868f50572c501",
+      "bytes": 2718
     },
     {
       "name": "tdd",
       "path": "skills/tdd",
-      "sha256": "c7b2c8e015fae9fe0692312b4bc5761b076461627423662fdff47f10cfacfcde",
-      "bytes": 3185
+      "sha256": "5cb44876b687184a55d1e4355a830374ccd5e0e4c361d19e8f5928d3496704b1",
+      "bytes": 3143
     },
     {
       "name": "teach",
       "path": "skills/teach",
-      "sha256": "a27eee3deb62e8e1a030bc731d0bfa3d865d43b3a92489ee34c784456db1ddaa",
-      "bytes": 5391
+      "sha256": "3820056cc5d11d5c8c9dc132700c77b302beae53e4eec6d48646a1f861e09297",
+      "bytes": 5370
     },
     {
       "name": "technical-writing",
       "path": "skills/technical-writing",
-      "sha256": "5dfe9424a3c28907a0abf57ac0f31b4da62183f987fffb5074c0741088938253",
-      "bytes": 4507
+      "sha256": "57477da8a130ef56b0791882f366d87c82b6c584f59232a1134ba26eed81c1cd",
+      "bytes": 4437
     },
     {
       "name": "typescript-best-practices",
       "path": "skills/typescript-best-practices",
-      "sha256": "a36b755f67df4c38adc4109c3e42445ca1106fe0cb703548eb46d3e6f56bd4d9",
-      "bytes": 12411
+      "sha256": "650c4d7e3289cb72a3a9e49e2af0d28b0e04d3167eb8b782086fcdf10483b9fc",
+      "bytes": 12052
     },
     {
       "name": "unslop",
       "path": "skills/unslop",
-      "sha256": "0c1b71509633f237ad35ef1b0de479d1017d10b2fad06c3e1a99148e05223152",
-      "bytes": 2420
+      "sha256": "aa5f3897981c35714c84be065492f321f3e9b00bdbb0286712c17e3b70cf34a4",
+      "bytes": 2380
     },
     {
       "name": "why",
       "path": "skills/why",
-      "sha256": "09e6b15c02d50c822ddba6542a1d202a4ae8f095ceb50096cdee43531d949025",
-      "bytes": 560
+      "sha256": "79926868e8042c1844cae9c5a6242b266b1aca0cbf30f00e8cc28e50c2331711",
+      "bytes": 551
     }
   ],
   "excluded": [

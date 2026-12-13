@@ -94,14 +94,18 @@ export async function walk(root, { skipSkipped = true } = {}) {
 /**
  * 是否为符号链接 / 目录联接。
  * Node 在 Windows 上把 junction 也报告为 symbolic link；再加一条 realpath
- * 兜底，避免某些重解析点被漏检。
+ * 兜底，避免某些重解析点被漏检。基准用包根的 realpath：仓库所在祖先路径
+ * 本身含 junction 或位于 subst 盘时，否则所有条目都会被误判成链接。
  */
-export function isLinkLike(entry) {
+export function isLinkLike(entry, realRoot) {
   if (entry.stat.isSymbolicLink()) return true
   if (!isWindows) return false
   try {
-    const real = fs.realpathSync.native(entry.abs)
-    return path.resolve(real).toLowerCase() !== path.resolve(entry.abs).toLowerCase()
+    const real = path.resolve(fs.realpathSync.native(entry.abs)).toLowerCase()
+    const base = realRoot
+      ? path.resolve(realRoot, ...entry.rel.split('/')).toLowerCase()
+      : path.resolve(entry.abs).toLowerCase()
+    return real !== base
   } catch {
     return false
   }
@@ -242,7 +246,13 @@ export async function validatePackage({ dir, upstream, prevManifest } = {}) {
   }
 
   const entries = await walk(root)
-  const linkEntries = entries.filter((e) => e.kind === 'link' || (e.kind !== 'other' && isLinkLike(e)))
+  let realRoot
+  try {
+    realRoot = fs.realpathSync.native(root)
+  } catch {
+    realRoot = root
+  }
+  const linkEntries = entries.filter((e) => e.kind === 'link' || (e.kind !== 'other' && isLinkLike(e, realRoot)))
   const otherEntries = entries.filter((e) => e.kind === 'other')
   const files = entries.filter((e) => e.kind === 'file')
 

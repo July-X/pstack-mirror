@@ -76,18 +76,34 @@ async function fetchUpstream() {
   await fsp.mkdir(STAGING, { recursive: true })
 
   log('取源：浅克隆 cursor/plugins 的 pstack/ 子树…')
+  // 先用 --no-checkout 只取元数据，落地前把 EOL 策略固定成 LF：
+  // 否则首次检出会用宿主机的 core.autocrlf / core.eol 改写行尾，之后
+  // sparse-checkout 不再重写，整个镜像就会被 CRLF 污染（字节与 sha256
+  // 跨平台不一致，Linux CI 每次都会当成内容变化）。
   runGit([
     '-c',
     'core.autocrlf=false',
+    '-c',
+    'core.eol=lf',
     'clone',
     '--depth',
     '1',
     '--filter=blob:none',
     '--sparse',
+    '--no-checkout',
     `${UPSTREAM_REPO}.git`,
     '.staging/upstream',
   ])
+  runGit(['-C', '.staging/upstream', 'config', 'core.autocrlf', 'false'])
+  runGit(['-C', '.staging/upstream', 'config', 'core.eol', 'lf'])
   runGit(['-C', '.staging/upstream', 'sparse-checkout', 'set', UPSTREAM_PATH])
+  runGit(['-C', '.staging/upstream', 'checkout', '-f'])
+
+  // 护栏：工作区与索引不一致说明行尾或过滤器改写了字节，拒绝同步。
+  const stagingDirty = runGit(['-C', '.staging/upstream', 'status', '--porcelain']).stdout.trim()
+  if (stagingDirty) {
+    throw new Error(`上游检出被行尾或过滤器改写，拒绝同步：\n${stagingDirty.split('\n').slice(0, 10).join('\n')}`)
+  }
 
   if (!fs.existsSync(path.join(UPSTREAM_PACKAGE, 'plugin.json'))) {
     throw new Error(`上游 ${UPSTREAM_PATH}/plugin.json 不存在，取源失败`)
@@ -216,7 +232,7 @@ function buildReadme({ upstreamVersion, upstreamCommit, upstreamReadme }) {
   return [
     '# pstack 镜像仓',
     '',
-    '本仓库是 [poteto 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 的**只读镜像**，供 dsh-xlink 技能商店按完整 URL 安装与更新。内容由 `.github/scripts/sync.mjs` 每天从上游 `pstack/` 子树同步；上游内容层不要直接改，改动会在下次同步被覆盖。适配层 `skills/pstack-dsh/` 由人工维护，同步脚本不会改动它。',
+    '本仓库是 [poteto 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 的**只读镜像**，供 dsh-xlink 技能商店按完整 URL 安装与更新。内容由 `.github/scripts/sync.mjs` 每天从上游 `pstack/` 子树同步；上游内容层不要直接改，检测到上游变更时同步脚本会整树覆盖。适配层 `skills/pstack-dsh/` 由人工维护，同步脚本不会改动它。',
     '',
     `- 上游版本（\`plugin.json\` 的 version）：\`${upstreamVersion}\``,
     `- 上游提交（最近一次改动 \`pstack/\` 的提交）：\`${upstreamCommit}\``,
@@ -234,7 +250,9 @@ function buildReadme({ upstreamVersion, upstreamCommit, upstreamReadme }) {
 /**
  * 第 3 步 内容树哈希。
  * 只哈希上游内容层：skills/ 除 pstack-dsh 外、agents/、docs/、LICENSE、
- * README.md 上游正文、两份 plugin.json，以及由上游 .gitignore 派生的根 .gitignore。
+ * README.md 上游正文、两份 plugin.json，以及上游 pstack/.gitignore 原文。
+ * 根 .gitignore 只取上游原文，本仓追加的忽略项（EXTRA_GITIGNORE）不进哈希，
+ * 免得改本仓忽略规则就改变 contentSha256 甚至撞上已有 tag。
  * 不含适配层、元数据与 .github/。
  */
 async function computeContentLayer({ upstreamVersion, upstreamCommit, upstreamCommitSource, upstreamHead, upstreamCommitDate }) {
@@ -247,12 +265,17 @@ async function computeContentLayer({ upstreamVersion, upstreamCommit, upstreamCo
       sources.push({ rel, abs: path.join(UPSTREAM_PACKAGE, 'README.md') })
       continue
     }
+    if (rel === '.gitignore') {
+      const upstreamGitignore = path.join(UPSTREAM_PACKAGE, '.gitignore')
+      if (fs.existsSync(upstreamGitignore)) sources.push({ rel, abs: upstreamGitignore })
+      continue
+    }
     if (rel.startsWith(`skills/${ADAPTER_NAME}/`) || rel === `skills/${ADAPTER_NAME}`) continue
     if (rel.startsWith('skills/') || rel.startsWith('agents/') || rel.startsWith('docs/')) {
       sources.push({ rel, abs: entry.abs })
       continue
     }
-    if (rel === 'LICENSE' || rel === 'plugin.json' || rel === '.cursor-plugin/plugin.json' || rel === '.gitignore') {
+    if (rel === 'LICENSE' || rel === 'plugin.json' || rel === '.cursor-plugin/plugin.json') {
       sources.push({ rel, abs: entry.abs })
     }
   }

@@ -6,8 +6,8 @@
   "upstreamCommitSource": "pstack-path",
   "upstreamHead": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
   "upstreamCommitDate": "2026-12-04T02:00:21Z",
-  "syncedAt": "2026-12-13T06:09:54Z",
+  "syncedAt": "2026-12-13T06:43:12Z",
   "fileCount": 246,
-  "bytes": 1173837,
-  "contentSha256": "55193c19ed0b351976729f254a0651cfe3fb9120084c1b4b5609cbba0de7e5a7"
+  "bytes": 1146435,
+  "contentSha256": "e97ad5a7a6a93caf58cdbdca049362ab2a2ba81b3a79c3e8011a571a98ea4181"
 }

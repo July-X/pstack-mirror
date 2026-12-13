@@ -39,9 +39,9 @@ readlink -f ~/.dsh-xlink/skills/active/poteto-mode
 | --- | --- | --- |
 | `Task`（起子代理） | `subagent`：`description` 必填（3–5 词），brief 放 `prompt`，可选 `name`；继续对话用 `send_message` | 当前工作台会话可用 |
 | `AskQuestion` | `ask_user_question` | 当前工作台会话可用 |
-| todolist 工具（`TodoWrite` 一类） | 没有通用 todo 工具；把清单写进回复并逐阶段更新 | 不要为 pstack 清单另起任务树 |
+| todolist 工具（`TodoWrite` 一类） | 优先用内核的 `todo_write`：整表替换，参数 `todos: [{ content, status }]`，`status` 取 `pending` / `in_progress` / `completed`（并行时可有多条 `in_progress`）；若当前会话或预设不可用，再把清单写进回复并逐阶段更新 | 证据：`@deepseek-ai/dsh-tool-todo` 注册 `todo_write`（`src/index.ts`、`src/reminder.ts`），`dsh-sdk-preset/presets/{standard,ptc,cordis}.patch.yml` 与 `dsh-base/cordis.patch.yml` 均列有 `- id: tool-todo`，壳端未屏蔽 |
 | `Grep` / `Glob` | 优先用内核的 `grep` / `glob`；不可用时回退 shell `rg` | 当前会话有 `grep` / `glob` |
-| 跑另一个 pstack 技能（`/name` 或「the **name** skill」） | `Read <活动视图>/<name>/SKILL.md` 并照做；活动视图里没有该条目时读 `<包根>/skills/<name>/SKILL.md` | 不要指望技能工具能直接调 pstack 技能 |
+| 跑另一个 pstack 技能（`/name` 或「the **name** skill」） | `read <活动视图>/<name>/SKILL.md` 并照做；活动视图里没有该条目时读 `<包根>/skills/<name>/SKILL.md` | 读工具的内核实名是 `read`（`@deepseek-ai/dsh-tool-fs` 的 `src/read.ts`），直接用这个名字，不要沿用 Cursor 的旧名；不要指望技能工具能直接调 pstack 技能 |
 | 告诉用户敲命令 | 写 `/<name>`（本仓不加插件前缀，不是 `/pstack:<name>`） | dsh-xlink 的技能没有前缀 |
 
 ## 子代理字段
@@ -111,6 +111,7 @@ readlink -f ~/.dsh-xlink/skills/active/poteto-mode
 | transcript 挖掘（`automate-me`、`recall`、`show-me-your-work` 读 `agent-transcripts/`） | 跳过并说明；这三处都要求只读本工作区的 transcript，没有对应目录就不猜 |
 | custom mode（Option/Alt+Enter 常驻） | 没有对应物。说明「pstack 在 dsh-xlink 上不能常驻，需要时重新打 `/poteto-mode`」 |
 | `.cursor/` 下的项目规则、`.cursor-plugin/plugin.json` | 不生效；项目级规则改用 `<projectRoot>/.dsh/` 或 `AGENTS.md` 的既有约定，插件清单只是镜像仓的版本来源 |
+| Cursor 安装与内置命令：`/add-plugin pstack`、Customize 侧栏安装、`/plugin marketplace add cursor/plugins`、`/plugin install pstack@cursor-plugins`、`/loop`、`/create-skill`、Cursor Plan Mode | dsh-xlink 已经通过技能商店把 pstack 装好了（内置快照或完整 URL 安装），上述 Cursor 安装入口与内置命令都不存在。按 `Skipped in dsh-xlink: <这一步>. <原因>.` 跳过并继续，不要让用户去别处执行这些命令；需要新技能时用本仓已有的 `/reflect` 一类技能，而不是 Cursor 的 `/create-skill` |
 | `AskQuestion` 在非交互会话（无 `ask_user_question`） | 改用普通文字提问，不写跳过行 |
 
 ## 交付形态提醒
