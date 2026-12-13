@@ -23,7 +23,6 @@ import {
   MANIFEST_FILE,
   VERSION_FILE,
   hashSkillDir,
-  hashTree,
   parseFrontmatter,
   validatePackage,
   walk,
@@ -419,5 +418,3 @@ main()
     }
     process.exitCode = 1
   })
-
-void hashTree

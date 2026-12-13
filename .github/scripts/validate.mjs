@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import fsp from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
 
 /** 同步脚本保证不会出现的裁剪路径（设计稿 §2.3 T1）。 */
 export const EXCLUDED_PATHS = [
@@ -72,7 +72,6 @@ export async function walk(root, { skipSkipped = true } = {}) {
       const abs = path.join(absDir, name)
       const rel = relDir ? `${relDir}/${name}` : name
       if (skipSkipped && depth === 0 && SKIP_DIR_NAMES.has(name)) continue
-      if (skipSkipped && SKIP_DIR_NAMES.has(name) && depth === 0) continue
       let st
       try {
         st = await fsp.lstat(abs)
@@ -467,14 +466,12 @@ export async function validatePackage({ dir, upstream, prevManifest } = {}) {
         const prevBySha = new Map(prevList.map((s) => [s.sha256, s.name]))
         const renamed = []
         for (const name of added) {
-          const current = skills.find((s) => s.name === name)
           const common = manifest?.skills?.find((s) => s.name === name)
           const key = common?.sha256
           if (key && prevBySha.has(key)) {
             renamed.push(`${prevBySha.get(key)} -> ${name}`)
             prevBySha.delete(key)
           }
-          void current
         }
         info.diff = { added, removed, renamed }
         const remainingAdded = added.filter((n) => !renamed.some((r) => r.endsWith(` -> ${n}`)))
@@ -574,5 +571,3 @@ if (invokedDirectly) {
       process.exitCode = 1
     })
 }
-
-void fileURLToPath
