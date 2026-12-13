@@ -79,7 +79,12 @@ export async function walk(root, { skipSkipped = true } = {}) {
       } catch {
         continue
       }
-      out.push({ abs, rel, kind: st.isDirectory() ? 'dir' : st.isFile() ? 'file' : 'other', stat: st })
+      out.push({
+        abs,
+        rel,
+        kind: st.isSymbolicLink() ? 'link' : st.isDirectory() ? 'dir' : st.isFile() ? 'file' : 'other',
+        stat: st,
+      })
       if (st.isDirectory()) await visit(abs, rel, depth + 1)
     }
   }
@@ -238,7 +243,7 @@ export async function validatePackage({ dir, upstream, prevManifest } = {}) {
   }
 
   const entries = await walk(root)
-  const linkEntries = entries.filter((e) => e.kind !== 'other' && isLinkLike(e))
+  const linkEntries = entries.filter((e) => e.kind === 'link' || (e.kind !== 'other' && isLinkLike(e)))
   const otherEntries = entries.filter((e) => e.kind === 'other')
   const files = entries.filter((e) => e.kind === 'file')
 

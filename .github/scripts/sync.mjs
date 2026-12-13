@@ -312,7 +312,7 @@ async function replaceTree() {
   const currentEntries = await walk(REPO_ROOT)
 
   for (const entry of currentEntries) {
-    if (entry.kind !== 'file') continue
+    if (entry.kind === 'dir') continue
     if (nextFiles.has(entry.rel)) continue
     await fsp.rm(entry.abs, { force: true })
   }
