@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+
+# pstack-mirror（镜像仓自身）
+.staging/
+*.tmp
+*.tmp-*
+.backup-*

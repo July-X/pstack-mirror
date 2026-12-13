@@ -1,0 +1,108 @@
+name: sync
+
+# 每天 03:00 UTC 从 cursor/plugins 同步 pstack/ 子树；手动触发可选只跑校验。
+# 失败不自动重试、不提交：下一次 cron 照常跑，镜像仓保持上一版。
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sync：同步并提交（默认）；validate-only：只跑判据校验'
+        type: choice
+        options:
+          - sync
+          - validate-only
+        default: sync
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 判据校验（不提交、不推送）
+        run: node .github/scripts/validate.mjs --dir .
+
+  sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name "pstack-mirror bot"
+          git config user.email "pstack-mirror@users.noreply.github.com"
+
+      - name: 只跑判据校验
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate-only'
+        run: node .github/scripts/validate.mjs --dir .
+
+      - name: 同步上游 pstack
+        if: github.event_name == 'schedule' || inputs.mode == 'sync'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/sync.mjs
+
+      - name: 复核判据
+        if: github.event_name == 'schedule' || inputs.mode == 'sync'
+        run: node .github/scripts/validate.mjs --dir .
+
+      - name: 提交并推送
+        if: github.event_name == 'schedule' || inputs.mode == 'sync'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "上游内容未变化：没有新提交，也没有 tag。"
+            exit 0
+          fi
+
+          VERSION=$(node -e "console.log(require('./pstack-version.json').upstreamVersion)")
+          COMMIT=$(node -e "console.log(require('./pstack-version.json').upstreamCommit)")
+          SHORT=${COMMIT:0:7}
+          TAG="mirror/v${VERSION}-${SHORT}"
+
+          # 技能集合差异：与 HEAD 里的上一版 manifest 对比
+          git show HEAD:pstack-manifest.json > /tmp/prev-manifest.json 2>/dev/null || echo '{"skills":[]}' > /tmp/prev-manifest.json
+          DIFF=$(node .github/scripts/manifest-diff.mjs /tmp/prev-manifest.json pstack-manifest.json)
+
+          {
+            echo "同步上游 pstack v${VERSION}（${SHORT}）"
+            echo ""
+            echo "- 上游仓库: https://github.com/cursor/plugins（pstack/）"
+            echo "- 上游提交: ${COMMIT}"
+            echo "- 内容文件: $(node -e "const v=require('./pstack-version.json');console.log(v.fileCount+' 个文件 / '+v.bytes+' 字节')")"
+            echo "- contentSha256: $(node -e "console.log(require('./pstack-version.json').contentSha256)")"
+            echo ""
+            echo "技能集合差异："
+            echo "${DIFF}"
+          } > /tmp/commit-message.txt
+
+          git add -A
+          git commit -F /tmp/commit-message.txt
+          git tag -a "$TAG" -m "pstack v${VERSION} (${SHORT})"
+          git push --atomic origin main "refs/tags/${TAG}"
